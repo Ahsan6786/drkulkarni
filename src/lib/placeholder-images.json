@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-clinic",
+      "description": "Modern medical clinic interior",
+      "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtZWRpY2FsJTIwY2xpbmljfGVufDB8fHx8MTc3MjI3MTc0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "medical clinic"
+    },
+    {
+      "id": "doctor-portrait",
+      "description": "Professional portrait of Dr. Subodh Kulkarni",
+      "imageUrl": "https://images.unsplash.com/photo-1612943733919-f9661f1331f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkb2N0b3IlMjBwcm9mZXNzaW9uYWx8ZW58MHx8fHwxNzcyMjYzOTg1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "doctor professional"
+    },
+    {
+      "id": "service-general",
+      "description": "General consultation",
+      "imageUrl": "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtZWRpY2FsJTIwY29uc3VsdGF0aW9ufGVufDB8fHx8MTc3MjMwNTgxMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "medical consultation"
+    },
+    {
+      "id": "service-pediatrics",
+      "description": "Pediatric care",
+      "imageUrl": "https://images.unsplash.com/photo-1763294905876-2c1a41ddfd64?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwZWRpYXRyaWMlMjBkb2N0b3J8ZW58MHx8fHwxNzcyMzE1MDUzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pediatric doctor"
+    },
+    {
+      "id": "service-cardiology",
+      "description": "Cardiac checkup",
+      "imageUrl": "https://images.unsplash.com/photo-1715111183948-ee02f78b9175?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjYXJkaW9sb2d5JTIwaGVhbHRofGVufDB8fHx8MTc3MjMxNTA1M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cardiology health"
+    }
+  ]
 }
