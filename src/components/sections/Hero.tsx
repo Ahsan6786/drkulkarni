@@ -1,70 +1,70 @@
-
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { Phone, ArrowRight } from "lucide-react";
+import { Phone, ArrowRight, ShieldCheck } from "lucide-react";
 
 export function Hero() {
-  const heroImg = PlaceHolderImages.find(img => img.id === "hero-clinic");
-
   return (
-    <section className="relative overflow-hidden bg-background py-16 sm:py-24">
+    <section className="relative overflow-hidden bg-white py-20 sm:py-32">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="lg:grid lg:grid-cols-12 lg:gap-12">
-          <div className="sm:text-center lg:col-span-6 lg:text-left flex flex-col justify-center">
-            <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl md:text-6xl font-headline">
-              <span className="block text-primary">Professional Care</span>
-              <span className="block text-secondary">You Can Trust.</span>
+        <div className="lg:grid lg:grid-cols-12 lg:gap-12 items-center">
+          <div className="sm:text-center lg:col-span-6 lg:text-left flex flex-col justify-center animate-slide-up">
+            <div className="inline-flex items-center space-x-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold mb-6 w-fit mx-auto lg:mx-0">
+              <ShieldCheck className="h-4 w-4" />
+              <span>Certified Healthcare Provider</span>
+            </div>
+            <h1 className="text-5xl font-extrabold tracking-tight text-foreground sm:text-6xl md:text-7xl font-headline leading-tight">
+              Professional Care <br />
+              <span className="text-primary italic">You Can Trust.</span>
             </h1>
-            <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto lg:mx-0">
-              Welcome to Kulkarni Clinic Online, where Dr. Subodh Kulkarni provides comprehensive healthcare services with a patient-first approach. We are committed to your family's health and well-being.
+            <p className="mt-8 text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Experience personalized medical services with Dr. Subodh Kulkarni. 
+              Modern diagnostics meet compassionate care for your entire family.
             </p>
-            <div className="mt-10 sm:flex sm:justify-center lg:justify-start gap-4">
-              <Button asChild size="lg" className="px-8 py-6 text-lg font-bold shadow-lg hover:scale-105 transition-transform bg-primary">
+            <div className="mt-12 sm:flex sm:justify-center lg:justify-start gap-6">
+              <Button asChild size="lg" className="px-10 py-7 text-lg font-bold shadow-xl hover:scale-105 transition-all rounded-full bg-primary">
                 <Link href="#appointment">
                   Book Appointment <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="px-8 py-6 text-lg font-bold border-2 border-primary text-primary hover:bg-primary/5">
+              <Button asChild variant="outline" size="lg" className="px-10 py-7 text-lg font-bold border-2 rounded-full hover:bg-muted/50 transition-all">
                 <Link href="tel:+919876543210">
                   <Phone className="mr-2 h-5 w-5" /> Call Clinic
                 </Link>
               </Button>
             </div>
-            <div className="mt-8 flex items-center justify-center lg:justify-start space-x-4 text-sm text-muted-foreground">
-              <div className="flex -space-x-1">
+            <div className="mt-12 flex items-center justify-center lg:justify-start space-x-6 text-sm text-muted-foreground border-t pt-8">
+              <div className="flex -space-x-2">
                 {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="h-8 w-8 rounded-full border-2 border-background bg-muted overflow-hidden">
-                    <img src={`https://picsum.photos/seed/user${i}/32/32`} alt="User" />
+                  <div key={i} className="h-10 w-10 rounded-full border-2 border-white bg-muted overflow-hidden">
+                    <img src={`https://picsum.photos/seed/user${i}/40/40`} alt="User" />
                   </div>
                 ))}
               </div>
-              <p>Trusted by over 5,000+ local families</p>
+              <p className="font-medium text-foreground/80">Trusted by over <span className="text-primary font-bold">5,000+</span> local families</p>
             </div>
           </div>
-          <div className="mt-12 lg:mt-0 lg:col-span-6 relative">
-            <div className="relative mx-auto max-w-[500px] lg:max-w-none">
-              <div className="absolute -inset-4 rounded-2xl bg-gradient-to-tr from-primary/20 to-secondary/20 blur-2xl"></div>
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+          <div className="mt-16 lg:mt-0 lg:col-span-6 relative animate-fade-in">
+            <div className="relative mx-auto max-w-[550px] lg:max-w-none">
+              <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-primary/10 to-transparent blur-3xl"></div>
+              <div className="relative rounded-[2rem] overflow-hidden shadow-[0_32px_64px_-16px_rgba(0,0,0,0.15)] border-8 border-white">
                 <Image
-                  src={heroImg?.imageUrl || ""}
-                  alt={heroImg?.description || "Clinic"}
-                  width={600}
-                  height={450}
-                  className="object-cover w-full h-auto"
+                  src="/hero.jpeg"
+                  alt="Modern Clinic Interior"
+                  width={800}
+                  height={600}
+                  className="object-cover w-full h-[500px]"
                   priority
-                  data-ai-hint="medical clinic"
                 />
               </div>
-              <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl border hidden sm:block">
-                <div className="flex items-center space-x-3">
-                  <div className="bg-green-100 p-2 rounded-full">
-                    <div className="h-3 w-3 bg-green-500 rounded-full animate-pulse"></div>
+              <div className="absolute -bottom-10 -right-6 bg-white p-6 rounded-2xl shadow-2xl border hidden sm:block">
+                <div className="flex items-center space-x-4">
+                  <div className="bg-green-100 p-3 rounded-full">
+                    <div className="h-4 w-4 bg-green-500 rounded-full animate-pulse"></div>
                   </div>
                   <div>
-                    <p className="text-xs text-muted-foreground uppercase font-bold tracking-wider">Status</p>
-                    <p className="font-bold text-foreground">Clinic Open Now</p>
+                    <p className="text-xs text-muted-foreground uppercase font-black tracking-widest">Clinic Status</p>
+                    <p className="font-bold text-foreground text-lg">Accepting Patients</p>
                   </div>
                 </div>
               </div>
