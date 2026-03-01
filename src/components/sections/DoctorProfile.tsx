@@ -11,48 +11,50 @@ export function DoctorProfile() {
   ];
 
   return (
-    <section id="doctor" className="py-24 lg:py-32 bg-white">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="lg:flex lg:items-center lg:gap-20">
-          <div className="lg:w-5/12 mb-12 lg:mb-0 animate-reveal">
+    <section id="doctor" className="py-24 md:py-32 bg-gray-50/30">
+      <div className="container mx-auto px-6 lg:px-12">
+        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-24">
+          <div className="w-full lg:w-1/2 max-w-md animate-fade-up">
             <div className="relative">
-              <div className="rounded-[3rem] overflow-hidden shadow-2xl border-4 border-white aspect-[4/5] relative">
-                <Image
-                  src="/hero.jpeg" 
-                  alt="Dr. Subodh Kulkarni"
-                  fill
-                  className="object-cover"
-                />
-                <div className="absolute top-6 right-6 bg-white/95 backdrop-blur px-5 py-2 rounded-full shadow-lg flex items-center gap-2 border border-gray-100">
-                  <Award className="h-5 w-5 text-primary" />
-                  <span className="text-xs font-black tracking-tight uppercase">Top Physician</span>
+              <div className="rounded-[3rem] overflow-hidden shadow-2xl bg-white p-3 rotate-1 hover:rotate-0 transition-transform duration-700">
+                <div className="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden">
+                  <Image
+                    src="/hero.jpeg" 
+                    alt="Dr. Subodh Kulkarni"
+                    fill
+                    className="object-cover scale-105"
+                  />
+                  <div className="absolute top-6 right-6 bg-white/90 backdrop-blur px-4 py-2 rounded-full shadow-lg flex items-center gap-2">
+                    <Award className="h-4 w-4 text-primary" />
+                    <span className="text-[10px] font-bold uppercase tracking-wider">Top Specialist</span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
           
-          <div className="lg:w-7/12 space-y-8 animate-reveal [animation-delay:300ms]">
+          <div className="w-full lg:w-1/2 space-y-8 animate-fade-up delay-200">
             <div>
-              <h2 className="text-xs font-black uppercase tracking-[0.4em] text-primary mb-4">The Lead Physician</h2>
-              <h3 className="text-4xl font-headline font-black text-foreground sm:text-6xl mb-6 tracking-tighter">
+              <span className="text-primary text-sm font-bold tracking-[0.2em] uppercase mb-4 block">Lead Physician</span>
+              <h2 className="text-4xl md:text-6xl font-bold text-foreground mb-6 tracking-tight">
                 Dr. Subodh Kulkarni
-              </h3>
+              </h2>
               
               <div className="flex flex-wrap gap-2 mb-8">
-                <Badge variant="outline" className="border-gray-200 px-4 py-2 rounded-full text-xs font-bold">Internal Medicine</Badge>
-                <Badge variant="outline" className="border-gray-200 px-4 py-2 rounded-full text-xs font-bold">Primary Care</Badge>
+                <Badge variant="secondary" className="px-4 py-1.5 rounded-full text-xs font-semibold">Internal Medicine</Badge>
+                <Badge variant="secondary" className="px-4 py-1.5 rounded-full text-xs font-semibold">Primary Care</Badge>
               </div>
               
-              <p className="text-xl lg:text-2xl text-foreground/70 leading-relaxed font-light italic border-l-2 border-primary/30 pl-6">
+              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed font-light italic border-l-4 border-primary/20 pl-8 mb-10">
                 "Healthcare is built on trust. My mission is to provide every patient with ethical and compassionate medical expertise."
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {qualifications.map((q, idx) => (
-                <div key={idx} className="flex items-center space-x-3 p-4 bg-gray-50 rounded-2xl">
-                  <CheckCircle2 className="h-5 w-5 text-primary" />
-                  <span className="font-bold text-base text-foreground/80">{q}</span>
+                <div key={idx} className="flex items-center gap-3 p-4 bg-white rounded-2xl shadow-sm border border-gray-100">
+                  <CheckCircle2 className="h-5 w-5 text-primary shrink-0" />
+                  <span className="font-semibold text-sm text-foreground">{q}</span>
                 </div>
               ))}
             </div>

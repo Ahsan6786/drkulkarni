@@ -4,43 +4,36 @@ import Link from "next/link";
 
 export function Hero() {
   return (
-    <section className="relative h-screen min-h-[700px] w-full overflow-hidden flex items-center justify-center bg-white">
-      {/* Background Image - Full Coverage */}
+    <section className="relative h-[90vh] min-h-[600px] w-full flex items-center justify-center bg-white">
+      {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
           src="/hero.jpeg"
-          alt="Dr. Subodh Kulkarni Professional Care"
+          alt="Professional Healthcare"
           fill
-          className="object-cover brightness-[0.7] scale-100 animate-fade-in"
+          className="object-cover brightness-[0.75] contrast-[1.05]"
           priority
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20" />
       </div>
 
-      {/* Content Overlay - Clean Minimal Text */}
-      <div className="container relative z-10 mx-auto px-4 text-center mt-20">
-        <div className="max-w-4xl mx-auto space-y-8 flex flex-col items-center">
+      {/* Content Overlay */}
+      <div className="container relative z-10 mx-auto px-6 text-center">
+        <div className="max-w-3xl mx-auto space-y-8">
           <div className="space-y-4">
-            <h1 className="text-white text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter leading-[1.1] mb-6">
-              <span className="block animate-slide-up opacity-0 [animation-fill-mode:forwards]">Professional Care</span>
-              <span className="block text-primary animate-slide-up opacity-0 [animation-delay:300ms] [animation-fill-mode:forwards]">You Can Trust.</span>
+            <h1 className="text-white text-5xl md:text-7xl font-bold tracking-tighter leading-[1.05] animate-fade-up">
+              Professional Care<br />
+              <span className="text-primary">You Can Trust.</span>
             </h1>
-            <div className="w-12 h-1 bg-primary mx-auto rounded-full animate-reveal opacity-0 [animation-delay:800ms] [animation-fill-mode:forwards]"></div>
           </div>
           
-          <div className="animate-reveal opacity-0 [animation-delay:1000ms] [animation-fill-mode:forwards]">
-            <Button asChild size="lg" className="h-14 px-10 rounded-full text-base font-bold shadow-xl hover:scale-105 transition-transform bg-primary text-white border-none">
+          <div className="animate-fade-up delay-200">
+            <Button asChild size="lg" className="h-14 px-10 rounded-full text-base font-semibold shadow-2xl hover:scale-105 transition-all bg-primary hover:bg-primary/90">
               <Link href="#appointment">
                 Book Appointment
               </Link>
             </Button>
           </div>
-        </div>
-      </div>
-      
-      {/* Scroll indicator */}
-      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce opacity-40 hidden sm:block">
-        <div className="w-5 h-8 border-2 border-white/60 rounded-full flex justify-center p-1">
-          <div className="w-1 h-2 bg-white/60 rounded-full"></div>
         </div>
       </div>
     </section>

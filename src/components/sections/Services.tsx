@@ -1,81 +1,69 @@
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Stethoscope, Heart, Baby, Activity, ShieldCheck, Thermometer } from "lucide-react";
 
 export function Services() {
   const services = [
     {
       title: "General Checkup",
-      description: "Routine health diagnostics and comprehensive body checkups.",
-      icon: <Stethoscope className="h-8 w-8" />,
-      color: "text-blue-500",
+      description: "Comprehensive health diagnostics and routine monitoring.",
+      icon: <Stethoscope className="h-7 w-7" />,
+      color: "bg-blue-50 text-blue-600",
     },
     {
       title: "Pediatric Care",
-      description: "Specialized medical attention for infants and growing children.",
-      icon: <Baby className="h-8 w-8" />,
-      color: "text-pink-500",
+      description: "Specialized attention for infants and growing children.",
+      icon: <Baby className="h-7 w-7" />,
+      color: "bg-pink-50 text-pink-600",
     },
     {
       title: "Cardiology",
-      description: "Advanced heart health monitoring and dedicated consultations.",
-      icon: <Heart className="h-8 w-8" />,
-      color: "text-red-500",
+      description: "Heart health monitoring and specialized consultations.",
+      icon: <Heart className="h-7 w-7" />,
+      color: "bg-red-50 text-red-600",
     },
     {
       title: "Chronic Care",
-      description: "Management for conditions like diabetes and hypertension.",
-      icon: <Activity className="h-8 w-8" />,
-      color: "text-emerald-500",
+      description: "Expert management for diabetes and hypertension.",
+      icon: <Activity className="h-7 w-7" />,
+      color: "bg-emerald-50 text-emerald-600",
     },
     {
       title: "Vaccination",
-      description: "Protecting your family through modern immunization programs.",
-      icon: <ShieldCheck className="h-8 w-8" />,
-      color: "text-indigo-500",
+      description: "Modern immunization programs for all age groups.",
+      icon: <ShieldCheck className="h-7 w-7" />,
+      color: "bg-indigo-50 text-indigo-600",
     },
     {
-      title: "Emergency Support",
-      description: "Rapid clinical guidance for your urgent medical requirements.",
-      icon: <Thermometer className="h-8 w-8" />,
-      color: "text-orange-500",
+      title: "Emergency",
+      description: "Prompt clinical guidance for urgent medical needs.",
+      icon: <Thermometer className="h-7 w-7" />,
+      color: "bg-orange-50 text-orange-600",
     },
   ];
 
   return (
-    <section id="services" className="bg-white py-24 lg:py-32">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto text-center mb-20 animate-reveal">
-          <h2 className="text-xs font-black uppercase tracking-[0.3em] text-primary mb-4">Our Expertise</h2>
-          <h3 className="text-3xl font-headline font-black text-foreground sm:text-5xl mb-6 tracking-tight">
+    <section id="services" className="bg-white py-24 md:py-32">
+      <div className="container mx-auto px-6 lg:px-12">
+        <div className="max-w-2xl mx-auto text-center mb-16 md:mb-24">
+          <span className="text-primary text-sm font-bold tracking-[0.2em] uppercase mb-4 block animate-fade-up">Our Expertise</span>
+          <h2 className="text-3xl md:text-5xl font-bold text-foreground tracking-tight animate-fade-up delay-100">
             Specialized Care for Your Health.
-          </h3>
-          <p className="text-lg text-muted-foreground font-light leading-relaxed">
-            Combining clinical experience with modern medicine to provide ethical and transparent healthcare.
-          </p>
+          </h2>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {services.map((service, index) => (
             <div 
               key={index} 
-              className="animate-reveal opacity-0" 
-              style={{ animationDelay: `${(index + 1) * 100}ms`, animationFillMode: 'forwards' }}
+              className="group p-8 rounded-[2.5rem] bg-gray-50/50 hover:bg-white border border-transparent hover:border-gray-100 hover:shadow-xl transition-all duration-500 animate-fade-up"
+              style={{ animationDelay: `${(index + 1) * 100}ms` }}
             >
-              <Card className="group h-full border border-gray-100 shadow-none hover:shadow-xl hover:border-primary/20 transition-all duration-500 bg-white rounded-[2rem] p-4 text-center">
-                <CardHeader className="pt-8 pb-4 flex flex-col items-center space-y-4">
-                  <div className={`p-4 rounded-2xl bg-gray-50 transition-colors group-hover:bg-primary/5 ${service.color}`}>
-                    {service.icon}
-                  </div>
-                  <CardTitle className="text-xl font-bold text-foreground">
-                    {service.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="px-6 pb-8">
-                  <p className="text-muted-foreground text-base leading-relaxed font-light">
-                    {service.description}
-                  </p>
-                </CardContent>
-              </Card>
+              <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 transition-transform group-hover:scale-110 ${service.color}`}>
+                {service.icon}
+              </div>
+              <h3 className="text-xl font-bold mb-3 text-foreground">{service.title}</h3>
+              <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
+                {service.description}
+              </p>
             </div>
           ))}
         </div>
