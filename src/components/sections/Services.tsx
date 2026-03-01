@@ -1,88 +1,80 @@
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Stethoscope, Heart, Baby, Activity, ShieldCheck, Thermometer, ChevronRight } from "lucide-react";
+import { Stethoscope, Heart, Baby, Activity, ShieldCheck, Thermometer } from "lucide-react";
 
 export function Services() {
   const services = [
     {
-      title: "General Consultation",
-      description: "Comprehensive routine health checkups and diagnostics for patients of all ages.",
-      icon: <Stethoscope className="h-10 w-10" />,
-      color: "bg-blue-500/10 text-blue-600",
+      title: "General Checkup",
+      description: "Routine health diagnostics and comprehensive body checkups.",
+      icon: <Stethoscope className="h-8 w-8" />,
+      color: "text-blue-500",
     },
     {
       title: "Pediatric Care",
-      description: "Gentle and specialized medical attention for infants, children, and growing adolescents.",
-      icon: <Baby className="h-10 w-10" />,
-      color: "bg-pink-500/10 text-pink-600",
+      description: "Specialized medical attention for infants and growing children.",
+      icon: <Baby className="h-8 w-8" />,
+      color: "text-pink-500",
     },
     {
-      title: "Cardiology Services",
-      description: "Advanced heart health monitoring including ECG and dedicated cardiovascular consultations.",
-      icon: <Heart className="h-10 w-10" />,
-      color: "bg-red-500/10 text-red-600",
+      title: "Cardiology",
+      description: "Advanced heart health monitoring and dedicated consultations.",
+      icon: <Heart className="h-8 w-8" />,
+      color: "text-red-500",
     },
     {
       title: "Chronic Care",
-      description: "Personalized management strategies for long-term conditions like diabetes and hypertension.",
-      icon: <Activity className="h-10 w-10" />,
-      color: "bg-emerald-500/10 text-emerald-600",
+      description: "Management for conditions like diabetes and hypertension.",
+      icon: <Activity className="h-8 w-8" />,
+      color: "text-emerald-500",
     },
     {
-      title: "Preventive Medicine",
-      description: "Comprehensive vaccinations and wellness programs designed to safeguard your family's future.",
-      icon: <ShieldCheck className="h-10 w-10" />,
-      color: "bg-indigo-500/10 text-indigo-600",
+      title: "Vaccination",
+      description: "Protecting your family through modern immunization programs.",
+      icon: <ShieldCheck className="h-8 w-8" />,
+      color: "text-indigo-500",
     },
     {
-      title: "Emergency Care",
-      description: "Rapid response first-aid and critical care for your most urgent medical requirements.",
-      icon: <Thermometer className="h-10 w-10" />,
-      color: "bg-orange-500/10 text-orange-600",
+      title: "Emergency Support",
+      description: "Rapid clinical guidance for your urgent medical requirements.",
+      icon: <Thermometer className="h-8 w-8" />,
+      color: "text-orange-500",
     },
   ];
 
   return (
-    <section id="services" className="bg-white py-32 overflow-hidden">
+    <section id="services" className="bg-white py-24 lg:py-32">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto text-center mb-24 animate-reveal">
-          <h2 className="text-sm font-black uppercase tracking-[0.3em] text-primary mb-6">Expertise & Specializations</h2>
-          <h3 className="text-4xl font-headline font-extrabold text-foreground sm:text-6xl mb-8 leading-tight">
-            Comprehensive Care for Your <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">Total Wellbeing.</span>
+        <div className="max-w-3xl mx-auto text-center mb-20 animate-reveal">
+          <h2 className="text-xs font-black uppercase tracking-[0.3em] text-primary mb-4">Our Expertise</h2>
+          <h3 className="text-3xl font-headline font-black text-foreground sm:text-5xl mb-6 tracking-tight">
+            Specialized Care for Your Health.
           </h3>
-          <p className="text-xl text-muted-foreground font-light leading-relaxed max-w-2xl mx-auto">
-            Combining years of clinical experience with modern medical technology to provide you with the highest standard of care.
+          <p className="text-lg text-muted-foreground font-light leading-relaxed">
+            Combining clinical experience with modern medicine to provide ethical and transparent healthcare.
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service, index) => (
             <div 
               key={index} 
-              className={`animate-reveal opacity-0`} 
-              style={{ animationDelay: `${(index + 1) * 150}ms`, animationFillMode: 'forwards' }}
+              className="animate-reveal opacity-0" 
+              style={{ animationDelay: `${(index + 1) * 100}ms`, animationFillMode: 'forwards' }}
             >
-              <Card className="group relative h-full border-none shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] transition-all duration-500 bg-white rounded-[2.5rem] overflow-hidden p-4">
-                <div className="absolute top-0 right-0 p-8 opacity-0 group-hover:opacity-10 transition-opacity">
-                  <ChevronRight className="h-12 w-12 text-primary" />
-                </div>
-                
-                <CardHeader className="pt-10 pb-6 px-8 flex flex-col items-start space-y-6">
-                  <div className={`p-5 rounded-3xl ${service.color} transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3`}>
+              <Card className="group h-full border border-gray-100 shadow-none hover:shadow-xl hover:border-primary/20 transition-all duration-500 bg-white rounded-[2rem] p-4 text-center">
+                <CardHeader className="pt-8 pb-4 flex flex-col items-center space-y-4">
+                  <div className={`p-4 rounded-2xl bg-gray-50 transition-colors group-hover:bg-primary/5 ${service.color}`}>
                     {service.icon}
                   </div>
-                  <CardTitle className="text-2xl font-black text-foreground group-hover:text-primary transition-colors">
+                  <CardTitle className="text-xl font-bold text-foreground">
                     {service.title}
                   </CardTitle>
                 </CardHeader>
-                
-                <CardContent className="px-8 pb-10">
-                  <p className="text-muted-foreground text-lg leading-relaxed font-light">
+                <CardContent className="px-6 pb-8">
+                  <p className="text-muted-foreground text-base leading-relaxed font-light">
                     {service.description}
                   </p>
                 </CardContent>
-                
-                <div className="absolute bottom-0 left-0 h-1.5 w-0 bg-primary transition-all duration-500 group-hover:w-full"></div>
               </Card>
             </div>
           ))}
