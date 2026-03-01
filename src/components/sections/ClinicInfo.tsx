@@ -11,6 +11,8 @@ export function ClinicInfo() {
     { day: "Sunday", time: "Closed" },
   ];
 
+  const mapsUrl = "https://www.google.com/maps/search/?api=1&query=Silver+Heights+Apartments+Deccan+Pune+411004";
+
   return (
     <section id="location" className="py-20 lg:py-32 bg-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -21,7 +23,7 @@ export function ClinicInfo() {
               <div className="rounded-[2rem] sm:rounded-[3rem] overflow-hidden shadow-2xl border-[8px] sm:border-[16px] border-white h-[400px] sm:h-[600px] relative">
                 <Image
                   src="/clinic.jpeg"
-                  alt="Clinic Exterior"
+                  alt="Kulkarni Clinic Entrance"
                   fill
                   className="object-cover transition-transform duration-1000 group-hover:scale-110"
                 />
@@ -32,7 +34,7 @@ export function ClinicInfo() {
                     <p className="text-muted-foreground text-xs sm:text-sm font-medium truncate">Silver Heights, Deccan, Pune</p>
                   </div>
                   <Button size="icon" className="h-10 w-10 sm:h-16 sm:w-16 rounded-full shadow-lg hover:scale-110 transition-transform shrink-0" asChild>
-                    <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer">
+                    <a href={mapsUrl} target="_blank" rel="noopener noreferrer">
                       <Navigation className="h-5 w-5 sm:h-6 sm:w-6" />
                     </a>
                   </Button>
@@ -51,18 +53,18 @@ export function ClinicInfo() {
             </div>
             
             <div className="space-y-8 lg:space-y-10">
-              <div className="flex items-start space-x-4 lg:space-x-8 group">
+              <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-start space-x-4 lg:space-x-8 group cursor-pointer">
                 <div className="bg-primary/5 p-4 lg:p-6 rounded-2xl lg:rounded-[2rem] text-primary border border-primary/10 transition-colors group-hover:bg-primary group-hover:text-white duration-500 shrink-0">
                   <MapPin className="h-6 w-6 lg:h-8 lg:h-8" />
                 </div>
                 <div>
-                  <h4 className="font-black text-xl lg:text-2xl mb-2 lg:mb-3 tracking-tight">Location Address</h4>
+                  <h4 className="font-black text-xl lg:text-2xl mb-2 lg:mb-3 tracking-tight group-hover:text-primary transition-colors">Location Address</h4>
                   <p className="text-muted-foreground text-lg lg:text-xl font-light leading-relaxed">
                     Flat No. 102, Silver Heights Apartments, <br />
                     Deccan, Pune, Maharashtra - 411004
                   </p>
                 </div>
-              </div>
+              </a>
 
               <div className="flex items-start space-x-4 lg:space-x-8 group">
                 <div className="bg-primary/5 p-4 lg:p-6 rounded-2xl lg:rounded-[2rem] text-primary border border-primary/10 transition-colors group-hover:bg-primary group-hover:text-white duration-500 shrink-0">
