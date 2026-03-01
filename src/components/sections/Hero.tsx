@@ -9,26 +9,26 @@ export function Hero() {
           src="/hero.jpeg"
           alt="Professional Healthcare"
           fill
-          className="object-cover brightness-[0.6] scale-105 animate-fade-in"
+          className="object-cover brightness-[0.7] scale-100 animate-fade-in"
           priority
         />
       </div>
 
       {/* Content Overlay - Clean Minimal Text */}
-      <div className="container relative z-10 mx-auto px-4 text-center">
-        <div className="max-w-5xl mx-auto space-y-6">
-          <h1 className="text-white text-6xl md:text-8xl lg:text-[10rem] font-black tracking-tighter leading-[0.9] mb-8">
-            <span className="block animate-slide-up opacity-0 [animation-fill-mode:forwards]">Professional Care</span>
+      <div className="container relative z-10 mx-auto px-4 text-center mt-20">
+        <div className="max-w-4xl mx-auto space-y-4">
+          <h1 className="text-white text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[0.95] mb-6 drop-shadow-sm">
+            <span className="block animate-slide-up opacity-0 [animation-fill-mode:forwards]"> Professional Care</span>
             <span className="block italic text-primary animate-slide-up opacity-0 [animation-delay:300ms] [animation-fill-mode:forwards]">You Can Trust.</span>
           </h1>
-          <div className="w-24 h-2 bg-primary mx-auto rounded-full animate-reveal opacity-0 [animation-delay:800ms] [animation-fill-mode:forwards]"></div>
+          <div className="w-16 h-1.5 bg-primary mx-auto rounded-full animate-reveal opacity-0 [animation-delay:800ms] [animation-fill-mode:forwards]"></div>
         </div>
       </div>
       
       {/* Scroll indicator */}
-      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce opacity-50 hidden sm:block">
-        <div className="w-8 h-12 border-2 border-white/40 rounded-full flex justify-center p-2">
-          <div className="w-1.5 h-3 bg-white/60 rounded-full"></div>
+      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce opacity-40 hidden sm:block">
+        <div className="w-6 h-10 border-2 border-white/60 rounded-full flex justify-center p-1.5">
+          <div className="w-1 h-2.5 bg-white/60 rounded-full"></div>
         </div>
       </div>
     </section>
