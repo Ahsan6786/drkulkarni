@@ -2,14 +2,14 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import * as z from "zod";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { Calendar, User, Phone, Mail, Clock, MessageSquare, CheckCircle } from "lucide-react";
+import { CheckCircle, MessageCircle } from "lucide-react";
 
 const formSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
@@ -35,24 +35,36 @@ export function AppointmentForm() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+    const phoneNumber = "919970309888";
+    const text = `Hello Dr. Kulkarni, I would like to book an appointment.
+    
+*Details:*
+Name: ${values.name}
+Phone: ${values.phone}
+Email: ${values.email}
+Preferred Date: ${values.date}
+Preferred Slot: ${values.timeSlot}
+Message: ${values.message || "No specific message"}`;
+
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(text)}`;
+    
     toast({
-      title: "Request Sent Successfully!",
-      description: "Our team will contact you within 2 hours to confirm.",
+      title: "Redirecting to WhatsApp...",
+      description: "Opening your WhatsApp to send the appointment details.",
     });
-    form.reset();
+
+    window.open(whatsappUrl, '_blank');
   }
 
   return (
     <section id="appointment" className="py-24 bg-white relative overflow-hidden">
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/20 to-transparent"></div>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-sm font-bold uppercase tracking-widest text-primary mb-4">Appointments</h2>
             <h3 className="text-4xl font-headline font-bold text-foreground sm:text-5xl mb-6">Book Your Consultation</h3>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Ready to take the first step towards better health? Fill out the form below for a swift confirmation.
+              Fill out the form below to directly send your appointment request via WhatsApp for instant confirmation.
             </p>
           </div>
 
@@ -64,7 +76,7 @@ export function AppointmentForm() {
                     <CheckCircle className="text-primary h-5 w-5" /> Why Online?
                   </h4>
                   <ul className="space-y-4 text-muted-foreground">
-                    <li className="flex items-center gap-2">No waiting in queue</li>
+                    <li className="flex items-center gap-2">Instant WhatsApp connection</li>
                     <li className="flex items-center gap-2">Priority slot booking</li>
                     <li className="flex items-center gap-2">Direct call confirmation</li>
                     <li className="flex items-center gap-2">Emergency handling</li>
@@ -73,7 +85,9 @@ export function AppointmentForm() {
                 <div className="bg-primary p-8 rounded-[2rem] text-white shadow-xl">
                   <h4 className="font-bold text-xl mb-2">Need Help?</h4>
                   <p className="text-primary-foreground/80 mb-6">Call our administration directly for urgent assistance.</p>
-                  <Button variant="secondary" className="w-full rounded-full font-bold">+91 98765 43210</Button>
+                  <Button variant="secondary" className="w-full rounded-full font-bold shadow-lg" asChild>
+                    <a href="tel:+919970309888">+91 99703 09888</a>
+                  </Button>
                 </div>
               </div>
 
@@ -147,8 +161,8 @@ export function AppointmentForm() {
                                   </SelectTrigger>
                                 </FormControl>
                                 <SelectContent>
-                                  <SelectItem value="morning">Morning</SelectItem>
-                                  <SelectItem value="evening">Evening</SelectItem>
+                                  <SelectItem value="Morning (9 AM - 1 PM)">Morning</SelectItem>
+                                  <SelectItem value="Evening (5 PM - 9 PM)">Evening</SelectItem>
                                 </SelectContent>
                               </Select>
                               <FormMessage />
@@ -176,8 +190,9 @@ export function AppointmentForm() {
                         />
                       </div>
                     </div>
-                    <Button type="submit" className="w-full py-8 text-xl font-black rounded-full shadow-xl hover:scale-105 transition-all bg-primary">
-                      Book Slot Now
+                    <Button type="submit" className="w-full py-8 text-xl font-black rounded-full shadow-2xl hover:scale-[1.02] active:scale-95 transition-all bg-primary flex items-center justify-center gap-3">
+                      <MessageCircle className="w-6 h-6" />
+                      Send via WhatsApp
                     </Button>
                   </form>
                 </Form>
