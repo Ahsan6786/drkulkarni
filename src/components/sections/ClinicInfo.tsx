@@ -5,54 +5,52 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 
 export function ClinicInfo() {
-  const workingHours = [
-    { day: "Mon - Fri", time: "9 AM - 1 PM, 5 PM - 9 PM" },
-    { day: "Saturday", time: "9 AM - 1 PM" },
-    { day: "Sunday", time: "Closed" },
-  ];
-
   const mapsUrl = "https://www.google.com/maps/search/?api=1&query=Silver+Heights+Apartments+Deccan+Pune+411004";
 
   return (
-    <section id="location" className="py-24 md:py-32 bg-white">
+    <section id="location" className="py-24 md:py-40 bg-white">
       <div className="container mx-auto px-6 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
-          <div className="space-y-10 animate-fade-up">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-32 items-center">
+          <div className="space-y-12 animate-fade-up">
             <div>
-              <span className="text-primary text-sm font-bold tracking-[0.2em] uppercase mb-4 block">Visit Us</span>
-              <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-6 tracking-tight">Modern Clinic in Deccan</h2>
+              <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-4 block">Location</span>
+              <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-6 tracking-tight">Our Clinic</h2>
               <p className="text-lg text-muted-foreground leading-relaxed font-light">
-                Centrally located with dedicated parking and a healing atmosphere.
+                Silver Heights, Deccan, Pune. <br />Centrally located with patient parking.
               </p>
             </div>
             
-            <div className="space-y-4">
-              <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-6 p-6 hover:bg-gray-50 rounded-[2rem] transition-all group border border-transparent hover:border-gray-100">
-                <div className="bg-primary/10 p-4 rounded-2xl text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+            <div className="space-y-6">
+              <div className="flex items-start gap-6 group">
+                <div className="bg-primary/5 p-4 rounded-2xl text-primary shrink-0">
                   <MapPin className="h-6 w-6" />
                 </div>
                 <div>
                   <h4 className="font-bold text-lg mb-1">Address</h4>
-                  <p className="text-muted-foreground font-light">
-                    Silver Heights Apartments, Deccan, <br />
-                    Pune, Maharashtra - 411004
+                  <p className="text-muted-foreground text-sm font-light">
+                    Silver Heights, Deccan, Pune - 411004
                   </p>
+                  <Button variant="link" className="p-0 h-auto text-primary font-bold mt-2 text-xs uppercase tracking-widest" asChild>
+                    <a href={mapsUrl} target="_blank">Get Directions</a>
+                  </Button>
                 </div>
-              </a>
+              </div>
 
-              <div className="flex items-start gap-6 p-6">
-                <div className="bg-primary/10 p-4 rounded-2xl text-primary">
+              <div className="flex items-start gap-6">
+                <div className="bg-primary/5 p-4 rounded-2xl text-primary shrink-0">
                   <Clock className="h-6 w-6" />
                 </div>
-                <div className="flex-grow">
+                <div className="w-full">
                   <h4 className="font-bold text-lg mb-4">Hours</h4>
-                  <div className="space-y-3">
-                    {workingHours.map((h, i) => (
-                      <div key={i} className="flex justify-between text-sm sm:text-base pb-2 border-b border-gray-50 last:border-0">
-                        <span className="text-muted-foreground">{h.day}</span>
-                        <span className="text-primary font-bold">{h.time}</span>
-                      </div>
-                    ))}
+                  <div className="space-y-2 max-w-xs">
+                    <div className="flex justify-between text-sm">
+                      <span className="text-muted-foreground">Mon - Fri</span>
+                      <span className="font-bold">9-1, 5-9</span>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <span className="text-muted-foreground">Saturday</span>
+                      <span className="font-bold">9 AM - 1 PM</span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -60,22 +58,19 @@ export function ClinicInfo() {
           </div>
 
           <div className="animate-fade-up delay-200">
-            <div className="relative rounded-[3rem] overflow-hidden shadow-2xl aspect-square lg:aspect-auto lg:h-[600px] border-[12px] border-white">
+            <div className="relative rounded-[4rem] overflow-hidden shadow-2xl aspect-square lg:aspect-[4/3] border-[12px] border-white group">
               <Image
                 src="/clinic.jpeg"
-                alt="Clinic Interior"
+                alt="Clinic"
                 fill
-                className="object-cover"
+                className="object-cover transition-transform duration-1000 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-black/10"></div>
-              <div className="absolute bottom-8 left-8 right-8 bg-white/95 backdrop-blur-md p-6 rounded-[2rem] shadow-xl flex justify-between items-center">
-                <div>
-                  <p className="font-bold text-xl">Silver Heights</p>
-                  <p className="text-xs font-bold text-primary uppercase tracking-widest">Main Entrance</p>
-                </div>
-                <Button size="icon" className="h-12 w-12 rounded-full shadow-lg" asChild>
-                  <a href={mapsUrl} target="_blank" rel="noopener noreferrer">
-                    <Navigation className="h-5 w-5" />
+              <div className="absolute inset-0 bg-black/5"></div>
+              <div className="absolute bottom-8 left-8 right-8">
+                <Button size="lg" className="w-full h-16 rounded-full shadow-2xl bg-white text-black hover:bg-gray-100 font-bold" asChild>
+                  <a href={mapsUrl} target="_blank">
+                    <Navigation className="mr-2 h-5 w-5" />
+                    Open in Maps
                   </a>
                 </Button>
               </div>

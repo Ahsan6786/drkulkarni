@@ -12,10 +12,10 @@ import { useToast } from "@/hooks/use-toast";
 import { MessageCircle } from "lucide-react";
 
 const formSchema = z.object({
-  name: z.string().min(2, { message: "Name is required" }),
-  phone: z.string().min(10, { message: "Valid phone is required" }),
-  date: z.string().min(1, { message: "Date is required" }),
-  timeSlot: z.string().min(1, { message: "Slot is required" }),
+  name: z.string().min(2, { message: "Required" }),
+  phone: z.string().min(10, { message: "Valid phone required" }),
+  date: z.string().min(1, { message: "Required" }),
+  timeSlot: z.string().min(1, { message: "Required" }),
   message: z.string().optional(),
 });
 
@@ -23,53 +23,43 @@ export function AppointmentForm() {
   const { toast } = useToast();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: "",
-      phone: "",
-      date: "",
-      timeSlot: "",
-      message: "",
-    },
+    defaultValues: { name: "", phone: "", date: "", timeSlot: "", message: "" },
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     const phoneNumber = "919970309888";
-    const text = `Hello Dr. Kulkarni, I'd like to book an appointment.
+    const text = `Appointment Request:
 Name: ${values.name}
 Phone: ${values.phone}
 Date: ${values.date}
-Slot: ${values.timeSlot}
-Note: ${values.message || "None"}`;
+Slot: ${values.timeSlot}`;
 
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(text)}`;
-    toast({ title: "Connecting to WhatsApp..." });
+    toast({ title: "Opening WhatsApp..." });
     window.open(whatsappUrl, '_blank');
   }
 
   return (
-    <section id="appointment" className="py-24 md:py-32 bg-gray-50/50">
+    <section id="appointment" className="py-24 md:py-40 bg-gray-50/30">
       <div className="container mx-auto px-6 lg:px-12">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-3xl mx-auto">
           <div className="text-center mb-16 animate-fade-up">
-            <span className="text-primary text-sm font-bold tracking-[0.2em] uppercase mb-4 block">Booking</span>
-            <h3 className="text-3xl md:text-5xl font-bold text-foreground mb-6 tracking-tight">Request Your Priority Slot</h3>
-            <p className="text-lg text-muted-foreground font-light max-w-lg mx-auto">
-              Confirm your visit instantly through our WhatsApp concierge service.
-            </p>
+            <span className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-4 block">Scheduling</span>
+            <h3 className="text-3xl md:text-5xl font-bold text-foreground mb-6">Priority Booking</h3>
           </div>
 
-          <div className="bg-white border border-gray-100 rounded-[3rem] p-8 md:p-16 shadow-2xl animate-fade-up delay-200">
+          <div className="bg-white border border-gray-100 rounded-[3rem] p-8 md:p-16 shadow-2xl animate-fade-up">
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <FormField
                     control={form.control}
                     name="name"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Full Name</FormLabel>
+                        <FormLabel className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Full Name</FormLabel>
                         <FormControl>
-                          <Input placeholder="Patient Name" {...field} className="h-14 rounded-2xl bg-gray-50 border-none px-6 focus-visible:ring-1" />
+                          <Input placeholder="Patient Name" {...field} className="h-14 rounded-2xl bg-gray-50 border-none px-6" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -80,9 +70,9 @@ Note: ${values.message || "None"}`;
                     name="phone"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Phone Number</FormLabel>
+                        <FormLabel className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Contact</FormLabel>
                         <FormControl>
-                          <Input placeholder="+91" {...field} className="h-14 rounded-2xl bg-gray-50 border-none px-6 focus-visible:ring-1" />
+                          <Input placeholder="+91" {...field} className="h-14 rounded-2xl bg-gray-50 border-none px-6" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -93,9 +83,9 @@ Note: ${values.message || "None"}`;
                     name="date"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Preferred Date</FormLabel>
+                        <FormLabel className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Preferred Date</FormLabel>
                         <FormControl>
-                          <Input type="date" {...field} className="h-14 rounded-2xl bg-gray-50 border-none px-6 focus-visible:ring-1" />
+                          <Input type="date" {...field} className="h-14 rounded-2xl bg-gray-50 border-none px-6" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -106,10 +96,10 @@ Note: ${values.message || "None"}`;
                     name="timeSlot"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Preferred Slot</FormLabel>
+                        <FormLabel className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Time Slot</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                           <FormControl>
-                            <SelectTrigger className="h-14 rounded-2xl bg-gray-50 border-none px-6 focus:ring-1">
+                            <SelectTrigger className="h-14 rounded-2xl bg-gray-50 border-none px-6">
                               <SelectValue placeholder="Select Slot" />
                             </SelectTrigger>
                           </FormControl>
@@ -122,27 +112,10 @@ Note: ${values.message || "None"}`;
                       </FormItem>
                     )}
                   />
-                  <FormField
-                    control={form.control}
-                    name="message"
-                    render={({ field }) => (
-                      <FormItem className="md:col-span-2">
-                        <FormLabel className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Reason for Visit (Optional)</FormLabel>
-                        <FormControl>
-                          <Textarea 
-                            placeholder="Briefly describe your concern..." 
-                            className="min-h-[120px] rounded-2xl bg-gray-50 border-none p-6 focus-visible:ring-1"
-                            {...field} 
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
                 </div>
-                <Button type="submit" className="w-full h-16 text-lg font-bold rounded-full shadow-2xl bg-primary hover:bg-primary/90 flex items-center justify-center gap-3 transition-transform hover:scale-[1.02]">
+                <Button type="submit" className="w-full h-16 text-lg font-bold rounded-full shadow-xl bg-primary hover:bg-primary/90 flex items-center justify-center gap-3 transition-transform hover:scale-[1.01]">
                   <MessageCircle className="w-6 h-6" />
-                  Request via WhatsApp
+                  Book via WhatsApp
                 </Button>
               </form>
             </Form>
